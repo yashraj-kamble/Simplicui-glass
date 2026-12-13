@@ -1,0 +1,875 @@
+// ==UserScript==
+// @name         Virtual Gamepad
+// @namespace    https://github.com/aortizu/gyropad
+// @version      3.0
+// @description  Virtual gamepad with trackpad
+// @license      MIT
+// @author       Reklaw (Redesigned)
+// @match        https://play.geforcenow.com/*
+// @match        https://www.xbox.com/*/play*
+// @match        https://cloud.boosteroid.com/*
+// @match        https://hardwaretester.com/gamepad*
+// @icon         https://icons.iconarchive.com/icons/paomedia/small-n-flat/72/gamepad-icon.png
+// @grant        none
+// ==/UserScript==
+(function () {
+    'use strict';
+
+    // =========================================================================
+    // LAYOUT CONFIGURATION
+    // Everything you'd want to tweak (position, size, shape, color, opacity)
+    // lives here. Nothing below this block needs to change for a re-layout.
+    //
+    // COORDINATE SYSTEM — every element is placed by x/y = the % position
+    // of its CENTER, measured like an ordinary graph:
+    //   x: 0%   = left edge     100% = right edge
+    //   y: 0%   = BOTTOM edge   100% = top edge
+    // So (0, 0) is the bottom-left corner of the screen, same as everything
+    // else on this page. The element auto-centers on that point (via CSS
+    // transform), so changing width/height/size never requires touching
+    // x/y — no "calc(94.1% - 6vh)" math.
+    //
+    // - width / height / size: any CSS size (e.g. vh, vw, %, px).
+    // - borderRadius: "50%" = circle, "20%" = rounded square, "0%" = square.
+    // =========================================================================
+    const CONFIG = {
+        opacity: 0.5, // default translucency of all pad elements
+        stickRadius: 45, // px travel radius for analog sticks
+        zIndexUI: "2147483647", // buttons/sticks layer
+        zIndexPad: "2147483646", // trackpad layer (sits below buttons)
+
+        // The white outline drawn around every button, stick, and the
+        // toggle button. Change borderWidth for a thicker/thinner ring.
+        borderWidth: "2px",
+        borderColor: "rgba(255,255,255,0.9)",
+
+        // Trackpad (right-stick / camera aim) tuning. The old version fed
+        // raw per-touch pixel movement straight into the aim axis, so any
+        // small movement already maxed out the turn speed — fine slow aim
+        // adjustments were basically impossible. These knobs fix that:
+        trackpad: {
+            sensitivity: 12.0, // overall aim speed. Higher = faster camera turn per swipe.
+            curve: 1.6,       // response curve (>1). Higher = finer control on slow, deliberate
+                               // movements while fast swipes still reach full turn speed.
+            deadzone: 0.03,   // ignores movement below this (0-1 normalized) to filter out
+                               // touchscreen sensor jitter when you're trying to hold aim still.
+            smoothing: 0.35,  // 0-1. Higher = smoother, less jittery aim but a touch more lag.
+            holdFrames: 3     // frames the last aim value is held after the swipe stops, before
+                               // decaying to zero.
+        },
+
+        // The floating drag-to-move / tap-to-toggle button. This one keeps
+        // its own top/right anchor (not the x/y system) since it's a meta
+        // control you reposition by dragging at runtime, not a gamepad button.
+        toggleButton: {
+            top: "10%", right: "0vw",
+            size: "8vh",
+            opacity: 0.7,
+            colorOn: "#00A86B", colorOff: "#FF4D4D"
+        },
+
+        // Sticks are centered on (x, y). Resize `size` freely; the stick
+        // stays centered on that point.
+        sticks: {
+            left: { size: "14vw", x: "12.4%", y: "32.9%" },
+            right: { size: "14vw", x: "75.8%", y: "19.9%" }
+        },
+
+        // Single cross-shaped D-Pad: one module, one hit area, 4 directions.
+        // Swiping across it presses/releases ↑ ↓ ← → as your touch crosses
+        // arms, instead of 4 separate buttons.
+        dpad: {
+            color: "#FFF",
+            size: "26vh",        // overall square the + shape fits inside
+            armThickness: "34%", // thickness of each arm, as % of size
+            borderRadius: "20%", // corner rounding of the plus shape
+            fontSize: "3vh",
+            x: "31.2%", y: "17.5%"
+        },
+
+        // Every face/shoulder button. Key = button label used both for
+        // display text and for looking up its gamepad button index below.
+        // (SELECT/START x/y values below are an approximate carry-over from
+        // their old corner-offset position — nudge freely.)
+        buttons: {
+            // Face buttons - diamond cluster, right side
+            Y: { color: "#FFF", width: "12vh", height: "12vh", x: "89.7%", y: "49.1%", borderRadius: "50%" },
+            X: { color: "#FFF", width: "12vh", height: "12vh", x: "85.4%", y: "38.5%", borderRadius: "50%" },
+            B: { color: "#FFF", width: "12vh", height: "12vh", x: "94.1%", y: "38.5%", borderRadius: "50%" },
+            A: { color: "#FFF", width: "12vh", height: "12vh", x: "89.7%", y: "28.8%", borderRadius: "50%" },
+
+            // LB / LT - top-left circular pair
+            LB: { color: "#FFF", width: "17vh", height: "17vh", x: "7.0%", y: "67.0%", borderRadius: "50%" },
+            LT: { color: "#FFF", width: "17vh", height: "17vh", x: "18%", y: "60.0%", borderRadius: "50%" },
+
+            // RT / RB - top-right circular pair
+            RT: { color: "#FFF", width: "17vh", height: "17vh", x: "82%", y: "60.0%", borderRadius: "50%" },
+            RB: { color: "#FFF", width: "17vh", height: "17vh", x: "93.5%", y: "67.0%", borderRadius: "50%" },
+
+            // SELECT / START - tucked near the top-center
+            SELECT: { color: "#FFF", width: "7vw", height: "6vh", x: "44%", y: "92%", borderRadius: "20%" },
+            START: { color: "#FFF", width: "7vw", height: "6vh", x: "56%", y: "92%", borderRadius: "20%" },
+
+            // L3 / R3 - stick-click buttons, below their sticks
+            L3: { color: "#FFF", width: "8vh", height: "8vh", x: "19.8%", y: "15.3%", borderRadius: "50%" },
+            R3: { color: "#FFF", width: "8vh", height: "8vh", x: "84.1%", y: "8.6%", borderRadius: "50%" }
+        }
+    };
+
+    // Standard gamepad button index for each label (Xbox 360 XInput mapping).
+    const BUTTON_INDEX = {
+        A: 0, B: 1, X: 2, Y: 3,
+        LB: 4, RB: 5, LT: 6, RT: 7,
+        SELECT: 8, START: 9, L3: 10, R3: 11,
+        "↑": 12, "↓": 13, "←": 14, "→": 15
+    };
+
+    const Z_UI = CONFIG.zIndexUI;
+    const Z_PAD = CONFIG.zIndexPad;
+    const STICK_RADIUS = CONFIG.stickRadius;
+    const DEFAULT_OPACITY = CONFIG.opacity;
+
+    const realGamepads = navigator.getGamepads.bind(navigator);
+    const clamp = (num, min, max) => Math.max(min, Math.min(num, max));
+
+    let controllerEnable = false;
+    let toggleButton = null;
+
+    let trackpadActive = false;
+    let trackpadTouchId = null;
+    let trackpadCooldown = 0;
+
+    let simulatedStick = { x1: 0.0, y1: 0.0, x2: 0.0, y2: 0.0 };
+    let simulatedGamepad = {
+        id: "Xbox 360 Controller (XInput STANDARD GAMEPAD)",
+        index: 0,
+        connected: true,
+        mapping: "standard",
+        buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })),
+        axes: [0, 0, 0, 0, 0, 0],
+        timestamp: 0.0,
+        vibrationActuator: null,
+        hand: "",
+        hapticActuators: [],
+        pose: null
+    };
+
+    // -------------------------------------------------------------------
+    // Gamepad API emulation
+    // -------------------------------------------------------------------
+    function dispatchGamepadEvent(type) {
+        let event;
+        if (typeof GamepadEvent !== 'undefined') {
+            try {
+                event = new GamepadEvent(type, { gamepad: simulatedGamepad });
+            } catch (e) {
+                event = new Event(type);
+                Object.defineProperty(event, "gamepad", { value: simulatedGamepad, configurable: true });
+            }
+        } else {
+            event = new Event(type);
+            Object.defineProperty(event, "gamepad", { value: simulatedGamepad, configurable: true });
+        }
+        window.dispatchEvent(event);
+    }
+
+    navigator.getGamepads = function () {
+        const gamepads = realGamepads();
+        simulatedGamepad.timestamp = performance.now();
+
+        if (gamepads[0] && !controllerEnable) {
+            const gamepad = gamepads[0];
+            toggleButton.style.background = CONFIG.toggleButton.colorOn;
+            simulatedGamepad.buttons = gamepad.buttons.map(btn => ({ pressed: btn.pressed, touched: btn.touched, value: btn.value }));
+            simulatedGamepad.axes = [...gamepad.axes];
+
+            if (Math.abs(simulatedStick.x1) > 0.001 || Math.abs(simulatedStick.y1) > 0.001) {
+                simulatedGamepad.axes[0] = simulatedStick.x1;
+                simulatedGamepad.axes[1] = simulatedStick.y1;
+            }
+
+            if (trackpadCooldown > 0) {
+                trackpadCooldown--;
+                simulatedGamepad.axes[2] = simulatedStick.x2;
+                simulatedGamepad.axes[3] = simulatedStick.y2;
+            }
+        } else if (controllerEnable) {
+            toggleButton.style.background = CONFIG.toggleButton.colorOn;
+            simulatedGamepad.axes = [simulatedStick.x1, simulatedStick.y1, simulatedStick.x2, simulatedStick.y2, 0, 0];
+        }
+        return [simulatedGamepad];
+    };
+
+    function gameLoop() {
+        if (trackpadActive && trackpadCooldown > 0) {
+            trackpadCooldown--;
+            if (trackpadCooldown === 0) {
+                simulatedStick.x2 = 0;
+                simulatedStick.y2 = 0;
+            }
+        }
+        requestAnimationFrame(gameLoop);
+    }
+
+    // -------------------------------------------------------------------
+    // Element builders
+    // -------------------------------------------------------------------
+    const createButton = (text, styles, eventListeners) => {
+        const button = document.createElement('button');
+        button.textContent = text;
+        button.classList.add('gyropad-el');
+        Object.assign(button.style, styles);
+        for (const event in eventListeners) {
+            button.addEventListener(event, eventListeners[event]);
+        }
+        return button;
+    };
+
+    /**
+     * Builds one virtual gamepad button from a CONFIG.buttons entry.
+     * All positioning/sizing/shape comes from `cfg` — nothing is
+     * hard-coded here, so editing CONFIG is enough to re-lay the pad out.
+     */
+    const createVirtualButton = (text, cfg) => {
+        const {
+            color = "#FFF",
+            width = "10vh",
+            height = "10vh",
+            borderRadius = "50%",
+            fontSize = "3vh",
+            x, y
+        } = cfg;
+
+        const style = {
+            background: "#444",
+            opacity: DEFAULT_OPACITY,
+            position: "fixed",
+            width,
+            height,
+            borderRadius,
+            border: `${CONFIG.borderWidth} solid ${CONFIG.borderColor}`,
+            boxSizing: "border-box",
+            outline: "none",
+            WebkitTapHighlightColor: "transparent",
+            WebkitTouchCallout: "none",
+            userSelect: "none",
+            WebkitUserSelect: "none",
+            color,
+            fontSize,
+            fontFamily: "Arial, sans-serif",
+            touchAction: "none",
+            display: "none",
+            textAlign: "center",
+            zIndex: Z_UI,
+            // x/y is the button's CENTER, measured from the bottom-left
+            // corner (0,0). `bottom` anchors the point, translateY(+50%)
+            // then re-centers the box on it.
+            left: x,
+            bottom: y
+        };
+        const baseTransform = "translate(-50%, 50%)";
+        style.transform = baseTransform;
+
+        const button = createButton(text, style, {});
+        button.setAttribute('tabindex', '-1');
+
+        const buttonIndex = BUTTON_INDEX[text] ?? -1;
+
+        const pressButton = () => {
+            button.style.filter = "brightness(150%)";
+            button.style.transform = `${baseTransform} scale(0.95)`.trim();
+            button.style.transition = "all 0.1s";
+            if (buttonIndex >= 0) {
+                simulatedGamepad.buttons[buttonIndex] = { pressed: true, touched: true, value: 1 };
+                simulatedGamepad.timestamp = performance.now();
+            }
+        };
+
+        const releaseButton = () => {
+            button.style.filter = "brightness(100%)";
+            button.style.transform = `${baseTransform} scale(1)`.trim();
+            if (buttonIndex >= 0) {
+                simulatedGamepad.buttons[buttonIndex] = { pressed: false, touched: false, value: 0 };
+                simulatedGamepad.timestamp = performance.now();
+            }
+        };
+
+        button.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            pressButton();
+        }, { passive: false });
+
+        button.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            releaseButton();
+        }, { passive: false });
+
+        return button;
+    };
+
+    const createStickContainer = (isLeft) => {
+        const stickCfg = isLeft ? CONFIG.sticks.left : CONFIG.sticks.right;
+
+        const container = document.createElement('div');
+        container.classList.add('gyropad-el');
+        container.style.position = "fixed";
+        container.style.width = stickCfg.size;
+        container.style.height = stickCfg.size;
+        container.style.background = "#444";
+        container.style.opacity = DEFAULT_OPACITY;
+        container.style.borderRadius = "50%";
+        container.style.border = `${CONFIG.borderWidth} solid ${CONFIG.borderColor}`;
+        container.style.boxSizing = "border-box";
+        container.style.display = "none";
+        container.style.zIndex = Z_UI;
+        container.style.touchAction = "none";
+        container.style.outline = "none";
+        container.style.WebkitTapHighlightColor = "transparent";
+        container.style.userSelect = "none";
+        container.style.left = stickCfg.x;
+        container.style.bottom = stickCfg.y;
+        // Center the container on (x, y), measured from the bottom-left
+        // corner — same auto-centering trick as the buttons.
+        const baseTransform = "translate(-50%, 50%)";
+        container.style.transform = baseTransform;
+
+        const stick = document.createElement('div');
+        stick.classList.add('gyropad-el');
+        stick.style.position = "absolute";
+        stick.style.width = "50%";
+        stick.style.height = "50%";
+        stick.style.background = "#fff";
+        stick.style.opacity = 0.95;
+        stick.style.borderRadius = "50%";
+        stick.style.display = "flex";
+        stick.style.justifyContent = "center";
+        stick.style.alignItems = "center";
+        stick.style.left = "25%";
+        stick.style.top = "25%";
+        stick.style.transition = "transform 0.1s";
+        stick.style.touchAction = "none";
+        container.appendChild(stick);
+
+        let activeTouchId = null;
+        let lastTapTime = 0;
+        const DOUBLE_TAP_MS = 300;
+        const stickButtonIndex = isLeft ? 10 : 11; // L3 / R3
+
+        function triggerStickClick() {
+            simulatedGamepad.buttons[stickButtonIndex] = { pressed: true, touched: true, value: 1 };
+            simulatedGamepad.timestamp = performance.now();
+            const originalBoxShadow = stick.style.boxShadow;
+            stick.style.boxShadow = "0 0 10px 4px rgba(255,255,255,0.8)";
+            setTimeout(() => {
+                simulatedGamepad.buttons[stickButtonIndex] = { pressed: false, touched: false, value: 0 };
+                simulatedGamepad.timestamp = performance.now();
+                stick.style.boxShadow = originalBoxShadow;
+            }, 120);
+        }
+
+        function updateStick(clientX, clientY) {
+            const containerRect = container.getBoundingClientRect();
+            const centerX = containerRect.width / 2;
+            const centerY = containerRect.height / 2;
+            const dx = clientX - containerRect.left - centerX;
+            const dy = clientY - containerRect.top - centerY;
+            let normX = dx / STICK_RADIUS;
+            let normY = dy / STICK_RADIUS;
+            const magnitude = Math.hypot(normX, normY);
+            if (magnitude > 1) {
+                normX /= magnitude;
+                normY /= magnitude;
+            }
+            const realDistance = Math.hypot(dx, dy);
+            const clampedDistance = Math.min(realDistance, STICK_RADIUS);
+            const angle = Math.atan2(dy, dx);
+            const dispX = Math.cos(angle) * clampedDistance;
+            const dispY = Math.sin(angle) * clampedDistance;
+            stick.style.transform = `translate(${dispX}px, ${dispY}px)`;
+            simulatedStick[isLeft ? 'x1' : 'x2'] = normX;
+            simulatedStick[isLeft ? 'y1' : 'y2'] = normY;
+            simulatedGamepad.timestamp = performance.now();
+        }
+
+        function resetStick() {
+            activeTouchId = null;
+            stick.style.transition = "all 0.1s";
+            stick.style.transform = 'translate(0, 0)';
+            container.style.filter = "brightness(100%)";
+            container.style.transform = `${baseTransform} scale(1)`;
+            simulatedStick[isLeft ? 'x1' : 'x2'] = 0;
+            simulatedStick[isLeft ? 'y1' : 'y2'] = 0;
+            simulatedGamepad.timestamp = performance.now();
+        }
+
+        container.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            for (let touch of e.changedTouches) {
+                if (container.contains(touch.target)) {
+                    activeTouchId = touch.identifier;
+                    break;
+                }
+            }
+            container.style.filter = "brightness(150%)";
+            container.style.transform = `${baseTransform} scale(0.95)`;
+            container.style.transition = "all 0.1s";
+
+            const now = Date.now();
+            if (now - lastTapTime < DOUBLE_TAP_MS) {
+                triggerStickClick();
+                lastTapTime = 0;
+            } else {
+                lastTapTime = now;
+            }
+        }, { passive: false });
+
+        container.addEventListener('touchmove', (e) => {
+            if (activeTouchId === null) return;
+            stick.style.transition = "none";
+            const touch = Array.from(e.touches).find(t => t.identifier === activeTouchId);
+            if (touch) updateStick(touch.clientX, touch.clientY);
+        }, { passive: false });
+
+        container.addEventListener('touchend', (e) => {
+            const touch = Array.from(e.changedTouches).find(t => t.identifier === activeTouchId);
+            if (!touch) return;
+            resetStick();
+        }, { passive: false });
+
+        container.addEventListener('touchcancel', (e) => {
+            const touch = Array.from(e.changedTouches).find(t => t.identifier === activeTouchId);
+            if (!touch) return;
+            resetStick();
+        }, { passive: false });
+
+        return container;
+    };
+
+    /**
+     * Builds the D-Pad as ONE plus-shaped hit area instead of 4 separate
+     * buttons. A CSS clip-path cuts the "+" out of a single div; touch
+     * position relative to the shape's center decides which of the 4
+     * directions is active, and sliding your finger across arms presses/
+     * releases directions live (no need to lift and re-tap).
+     */
+    const createDPad = (cfg) => {
+        const {
+            color = "#FFF",
+            size = "26vh",
+            armThickness = "34%",
+            borderRadius = "20%",
+            fontSize = "3vh",
+            x, y
+        } = cfg;
+
+        const container = document.createElement('div');
+        container.classList.add('gyropad-el');
+        container.style.position = "fixed";
+        container.style.width = size;
+        container.style.height = size;
+        container.style.display = "none";
+        container.style.zIndex = Z_UI;
+        container.style.touchAction = "none";
+        container.style.outline = "none";
+        container.style.WebkitTapHighlightColor = "transparent";
+        container.style.userSelect = "none";
+        container.style.left = x;
+        container.style.bottom = y;
+        const baseTransform = "translate(-50%, 50%)";
+        container.style.transform = baseTransform;
+
+        // The plus shape itself: one div, clipped into a cross with
+        // rounded corners via clip-path, sized by `armThickness` (the %
+        // of the box each arm occupies, e.g. 34% = a fairly chunky cross).
+        const t = parseFloat(armThickness);
+        const a = t, b = 100 - t;
+        const shape = document.createElement('div');
+        shape.style.position = "absolute";
+        shape.style.inset = "0";
+        shape.style.background = "#444";
+        shape.style.opacity = DEFAULT_OPACITY;
+        shape.style.border = `${CONFIG.borderWidth} solid ${CONFIG.borderColor}`;
+        shape.style.boxSizing = "border-box";
+        shape.style.borderRadius = borderRadius;
+        shape.style.clipPath = `polygon(${a}% 0%, ${b}% 0%, ${b}% ${a}%, 100% ${a}%, 100% ${b}%, ${b}% ${b}%, ${b}% 100%, ${a}% 100%, ${a}% ${b}%, 0% ${b}%, 0% ${a}%, ${a}% ${a}%)`;
+        container.appendChild(shape);
+
+        // One label/highlight overlay per arm — shows the arrow glyph and
+        // flashes on press. Hit-testing happens on the container itself
+        // (below), so these are purely visual and ignore touch events.
+        const armRects = {
+            "↑": { left: `${a}%`, top: "0%", width: `${b - a}%`, height: `${a}%` },
+            "↓": { left: `${a}%`, top: `${b}%`, width: `${b - a}%`, height: `${a}%` },
+            "←": { left: "0%", top: `${a}%`, width: `${a}%`, height: `${b - a}%` },
+            "→": { left: `${b}%`, top: `${a}%`, width: `${a}%`, height: `${b - a}%` }
+        };
+        const armElements = {};
+        for (const [dir, rect] of Object.entries(armRects)) {
+            const armEl = document.createElement('div');
+            armEl.textContent = dir;
+            Object.assign(armEl.style, {
+                position: "absolute",
+                left: rect.left, top: rect.top, width: rect.width, height: rect.height,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                color, fontSize, fontFamily: "Arial, sans-serif",
+                background: "transparent",
+                transition: "background 0.08s",
+                pointerEvents: "none"
+            });
+            container.appendChild(armEl);
+            armElements[dir] = armEl;
+        }
+
+        let activeTouchId = null;
+        let activeDir = null;
+        const centerDeadzoneFraction = 0.12; // small dead center so accidental taps near the middle don't fire a direction
+
+        function getDirection(clientX, clientY) {
+            const rect = container.getBoundingClientRect();
+            const dx = clientX - (rect.left + rect.width / 2);
+            const dy = clientY - (rect.top + rect.height / 2);
+            if (Math.hypot(dx, dy) < rect.width * centerDeadzoneFraction) return null;
+            return Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "→" : "←") : (dy > 0 ? "↓" : "↑");
+        }
+
+        function pressDir(dir) {
+            const idx = BUTTON_INDEX[dir];
+            simulatedGamepad.buttons[idx] = { pressed: true, touched: true, value: 1 };
+            simulatedGamepad.timestamp = performance.now();
+            armElements[dir].style.background = "rgba(255,255,255,0.35)";
+        }
+
+        function releaseDir(dir) {
+            const idx = BUTTON_INDEX[dir];
+            simulatedGamepad.buttons[idx] = { pressed: false, touched: false, value: 0 };
+            simulatedGamepad.timestamp = performance.now();
+            armElements[dir].style.background = "transparent";
+        }
+
+        function setDirection(dir) {
+            if (dir === activeDir) return;
+            if (activeDir) releaseDir(activeDir);
+            activeDir = dir;
+            if (dir) pressDir(dir);
+        }
+
+        function endTouch(e) {
+            const touch = Array.from(e.changedTouches).find(t => t.identifier === activeTouchId);
+            if (!touch) return;
+            activeTouchId = null;
+            setDirection(null);
+            container.style.filter = "brightness(100%)";
+        }
+
+        container.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.changedTouches[0];
+            activeTouchId = touch.identifier;
+            container.style.filter = "brightness(120%)";
+            setDirection(getDirection(touch.clientX, touch.clientY));
+        }, { passive: false });
+
+        container.addEventListener('touchmove', (e) => {
+            if (activeTouchId === null) return;
+            const touch = Array.from(e.touches).find(t => t.identifier === activeTouchId);
+            if (!touch) return;
+            e.preventDefault();
+            setDirection(getDirection(touch.clientX, touch.clientY));
+        }, { passive: false });
+
+        container.addEventListener('touchend', endTouch, { passive: false });
+        container.addEventListener('touchcancel', endTouch, { passive: false });
+
+        return container;
+    };
+
+    const createTrackpad = () => {
+        const container = document.createElement('div');
+        container.style.position = "fixed";
+        container.style.width = "100vw";
+        container.style.height = "100vh";
+        container.style.background = "rgba(30, 30, 30, 0.01)";
+        container.style.opacity = DEFAULT_OPACITY;
+        container.style.borderRadius = "0";
+        container.style.top = "0";
+        container.style.left = "0";
+        container.style.display = "none";
+        container.style.zIndex = Z_PAD;
+        container.style.overflow = "hidden";
+        container.style.border = "none";
+        container.style.touchAction = "none";
+
+        const grid = document.createElement('div');
+        grid.style.position = "absolute";
+        grid.style.width = "100%";
+        grid.style.height = "100%";
+        grid.style.backgroundImage = "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)";
+        grid.style.backgroundSize = "20% 20%";
+        container.appendChild(grid);
+
+        let lastX = 0;
+        let lastY = 0;
+        let lastMoveTime = 0;
+
+        function resetTrackpad() {
+            trackpadActive = false;
+            trackpadTouchId = null;
+            simulatedStick.x2 = 0;
+            simulatedStick.y2 = 0;
+            trackpadCooldown = 0;
+            container.style.filter = "brightness(100%)";
+        }
+
+        // Converts one raw touch delta into an aim-axis value.
+        // 1) Time-normalizes the movement (px per ~16.7ms frame) so aim feel
+        //    is consistent across devices with different touch-sampling rates.
+        // 2) Applies a response curve so small, deliberate movements map to
+        //    small, precise turns instead of instantly maxing out.
+        // 3) Applies a deadzone to ignore touchscreen sensor jitter.
+        // 4) Smooths toward the target instead of snapping, so the result
+        //    isn't jumpy frame-to-frame.
+        function applyAimCurve(rawVelocity, previousValue) {
+            const { sensitivity, curve, deadzone, smoothing } = CONFIG.trackpad;
+            let normalized = clamp((rawVelocity / 80) * sensitivity, -1, 1);
+            if (Math.abs(normalized) < deadzone) normalized = 0;
+            const shaped = Math.sign(normalized) * Math.pow(Math.abs(normalized), curve);
+            return previousValue * smoothing + shaped * (1 - smoothing);
+        }
+
+        function processMove(clientX, clientY) {
+            const now = performance.now();
+            const dt = Math.max(1, now - lastMoveTime); // ms, guard against divide-by-zero
+            const dx = clientX - lastX;
+            const dy = clientY - lastY;
+            lastX = clientX;
+            lastY = clientY;
+            lastMoveTime = now;
+
+            const velX = (dx / dt) * 16.67; // px per ~16.7ms "frame"
+            const velY = (dy / dt) * 16.67;
+
+            simulatedStick.x2 = applyAimCurve(velX, simulatedStick.x2);
+            simulatedStick.y2 = applyAimCurve(velY, simulatedStick.y2);
+            trackpadCooldown = CONFIG.trackpad.holdFrames;
+        }
+
+        container.addEventListener('touchstart', (e) => {
+            const touch = e.changedTouches[0];
+            if (e.target !== container && e.target !== grid) return;
+            trackpadTouchId = touch.identifier;
+            trackpadActive = true;
+            lastX = touch.clientX;
+            lastY = touch.clientY;
+            lastMoveTime = performance.now();
+            container.style.filter = "brightness(130%)";
+        }, { passive: true });
+
+        container.addEventListener('touchmove', (e) => {
+            if (!trackpadActive || trackpadTouchId === null) return;
+            const touch = Array.from(e.touches).find(t => t.identifier === trackpadTouchId);
+            if (!touch) return;
+            processMove(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        container.addEventListener('touchend', (e) => {
+            if (!trackpadActive || trackpadTouchId === null) return;
+            const touch = Array.from(e.changedTouches).find(t => t.identifier === trackpadTouchId);
+            if (touch) resetTrackpad();
+        }, { passive: true });
+
+        container.addEventListener('touchcancel', (e) => {
+            resetTrackpad();
+        }, { passive: true });
+
+        return container;
+    };
+
+    function injectGlobalResetStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
+            .gyropad-el, .gyropad-el * {
+                outline: none !important;
+                -webkit-tap-highlight-color: transparent !important;
+                -webkit-touch-callout: none !important;
+            }
+            .gyropad-el:focus, .gyropad-el:active {
+                outline: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // -------------------------------------------------------------------
+    // UI assembly
+    // -------------------------------------------------------------------
+    function createUI() {
+        // Build every configured button from CONFIG.buttons in one pass.
+        // `buttons.A`, `buttons.LB`, etc. are used below to show/hide/move them.
+        const buttons = {};
+        for (const [label, cfg] of Object.entries(CONFIG.buttons)) {
+            buttons[label] = createVirtualButton(label, cfg);
+        }
+
+        let stickLeftContainer = createStickContainer(true);
+        let stickRightContainer = createStickContainer(false);
+        let trackpadContainer = createTrackpad();
+        let dpad = createDPad(CONFIG.dpad);
+
+        // Single floating button: drag to reposition, tap to enable/disable the virtual controller
+        toggleButton = document.createElement("button");
+        toggleButton.textContent = "🎮";
+        toggleButton.classList.add('gyropad-el');
+        toggleButton.style.position = "fixed";
+        toggleButton.style.fontSize = "4vh";
+        toggleButton.style.textAlign = "center";
+        toggleButton.style.fontFamily = "Arial, sans-serif";
+        toggleButton.style.top = CONFIG.toggleButton.top;
+        toggleButton.style.right = CONFIG.toggleButton.right;
+        toggleButton.style.background = controllerEnable ? CONFIG.toggleButton.colorOn : CONFIG.toggleButton.colorOff;
+        toggleButton.style.opacity = CONFIG.toggleButton.opacity;
+        toggleButton.style.color = "#FFF";
+        toggleButton.style.border = `${CONFIG.borderWidth} solid ${CONFIG.borderColor}`;
+        toggleButton.style.boxSizing = "border-box";
+        toggleButton.style.borderRadius = "50%";
+        toggleButton.style.width = CONFIG.toggleButton.size;
+        toggleButton.style.height = CONFIG.toggleButton.size;
+        toggleButton.style.zIndex = Z_UI;
+        toggleButton.style.touchAction = "none";
+        toggleButton.style.outline = "none";
+
+        // Everything that needs to appear/disappear together when the pad toggles.
+        const allPadElements = [
+            ...Object.values(buttons),
+            stickLeftContainer, stickRightContainer, trackpadContainer, dpad
+        ];
+
+        function showControls() {
+            controllerEnable = true;
+            toggleButton.style.background = CONFIG.toggleButton.colorOn;
+            allPadElements.forEach(el => { el.style.display = "block"; });
+        }
+
+        function hideControls() {
+            controllerEnable = false;
+            toggleButton.style.background = CONFIG.toggleButton.colorOff;
+            allPadElements.forEach(el => { el.style.display = "none"; });
+        }
+
+        function toggleController() {
+            if (screen.orientation.type.includes('landscape')) {
+                let gamepads = realGamepads();
+                if (gamepads[0]) {
+                    showToast("There Is A Real Gamepad Connected 🎮 So Virtual Gamepad is Not Available 🚫");
+                } else {
+                    controllerEnable = !controllerEnable;
+                    if (controllerEnable) {
+                        dispatchGamepadEvent("gamepadconnected");
+                        showControls();
+                    } else {
+                        dispatchGamepadEvent("gamepaddisconnected");
+                        hideControls();
+                    }
+                }
+            } else {
+                showToast("Only In Landscape Orientation");
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.createElement("div");
+            toast.textContent = message;
+            toast.style.position = "fixed";
+            toast.style.textAlign = "center";
+            toast.style.bottom = "20px";
+            toast.style.left = "50%";
+            toast.style.transform = "translateX(-50%)";
+            toast.style.background = "rgba(0, 0, 0, 0.8)";
+            toast.style.color = "white";
+            toast.style.padding = "12px 20px";
+            toast.style.borderRadius = "8px";
+            toast.style.fontSize = "3vh";
+            toast.style.boxShadow = "0px 4px 10px rgba(0, 0, 0, 0.3)";
+            toast.style.zIndex = Z_UI;
+            toast.style.opacity = "0";
+            toast.style.transition = "opacity 0.5s ease-in-out";
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = "1"; }, 100);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => { toast.remove(); }, 500);
+            }, 5000);
+        }
+
+        screen.orientation.addEventListener("change", function () {
+            if (screen.orientation.type.includes('portrait')) {
+                hideControls();
+            }
+        });
+
+        toggleButton.addEventListener('touchstart', function (event) {
+            event.preventDefault();
+            let touch = event.touches[0];
+            let rect = toggleButton.getBoundingClientRect();
+            let shiftX = touch.clientX - rect.left;
+            let shiftY = touch.clientY - rect.top;
+            let startX = touch.clientX;
+            let startY = touch.clientY;
+            let moved = false;
+            function moveAt(clientX, clientY) {
+                toggleButton.style.left = clientX - shiftX + "px";
+                toggleButton.style.top = clientY - shiftY + "px";
+                toggleButton.style.right = "";
+            }
+            function onTouchMove(event) {
+                let currentTouch = event.touches[0];
+                moveAt(currentTouch.clientX, currentTouch.clientY);
+                if (Math.abs(currentTouch.clientX - startX) > 15 || Math.abs(currentTouch.clientY - startY) > 15) {
+                    moved = true;
+                }
+            }
+            function onTouchEnd() {
+                document.removeEventListener("touchmove", onTouchMove);
+                document.removeEventListener("touchend", onTouchEnd);
+                if (!moved) {
+                    toggleController();
+                }
+            }
+            document.addEventListener("touchmove", onTouchMove);
+            document.addEventListener("touchend", onTouchEnd);
+        }, { passive: false });
+
+        function getGameContainer() {
+            return document.fullscreenElement ||
+                document.getElementById("fullscreen-container") ||
+                document.getElementById("StreamHud") ||
+                document.querySelector('video')?.closest('div[class]') ||
+                document.body;
+        }
+
+        function moveToFullscreen() {
+            let targetParent = getGameContainer();
+            const elementsToMove = [...allPadElements, toggleButton];
+            elementsToMove.forEach(el => {
+                if (el && el.parentElement !== targetParent) {
+                    targetParent.appendChild(el);
+                }
+            });
+        }
+
+        document.addEventListener("fullscreenchange", moveToFullscreen);
+        setInterval(moveToFullscreen, 2000);
+
+        setInterval(() => {
+            if (controllerEnable) dispatchGamepadEvent("gamepadconnected");
+        }, 3000);
+
+        const initialElements = [...allPadElements, toggleButton];
+        initialElements.forEach(el => { if (el) document.body.appendChild(el); });
+
+        setTimeout(moveToFullscreen, 500);
+    }
+
+    createUI();
+    injectGlobalResetStyles();
+    gameLoop();
+})();
