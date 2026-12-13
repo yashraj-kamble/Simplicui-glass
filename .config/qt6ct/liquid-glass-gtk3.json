@@ -1,0 +1,1200 @@
+{
+    "QtGtk3Palettes": {
+        "SystemPalette": {
+            "Window": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#dce2f0",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Base": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "AlternateBase": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#11131b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#11131b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#11131b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Text": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#dce2f0",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Button": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#161923",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#151822",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#101219",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "ButtonText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#dce2f0",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Light": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#282c3a",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#282c3a",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#282c3a",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Midlight": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#1e222e",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#1e222e",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#1e222e",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Mid": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#141720",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#141720",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#141720",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Dark": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#07080c",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#07080c",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#07080c",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Shadow": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#040507",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#040507",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#040507",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Highlight": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#2b303f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#222633",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#1c202b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "HighlightedText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#ffffff",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#8b93a8",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "PlaceholderText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "CheckBoxPalette": {
+            "Base": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Text": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "RadioButtonPalette": {
+            "Base": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#0c0d12",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Text": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "ComboBoxPalette": {
+            "ButtonText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Text": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "GroupBoxPalette": {
+            "ButtonText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "Text": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ],
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "LabelPalette": {
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "MenuPalette": {
+            "ButtonText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "TabBarPalette": {
+            "WindowText": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#f4f6fc",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#6e768b",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        },
+        "TextLineEditPalette": {
+            "Base": [
+                {
+                    "ColorGroup": "Active",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Inactive",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                },
+                {
+                    "ColorGroup": "Disabled",
+                    "ColorScheme": "Unknown",
+                    "SourceData": {
+                        "FixedBrush": {
+                            "Color": "#090a0f",
+                            "Height": 0,
+                            "Width": 0
+                        }
+                    },
+                    "SourceType": "Fixed"
+                }
+            ]
+        }
+    }
+}

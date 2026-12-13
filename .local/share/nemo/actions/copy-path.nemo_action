@@ -1,0 +1,8 @@
+[Nemo Action]
+Active=true
+Name=Copy Path
+Comment=Copy the full path of the selected item(s) to the clipboard
+Exec=sh -c "readlink -f %F | { wl-copy 2>/dev/null || xclip -selection clipboard; }"
+Icon-Name=edit-copy
+Selection=notnone
+Extensions=any;

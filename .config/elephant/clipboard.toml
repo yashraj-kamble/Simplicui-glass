@@ -1,0 +1,3 @@
+pinned_on_top = true
+max_items = 8
+command = "/home/dell/.local/bin/clipboard-paste"

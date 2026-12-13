@@ -1,0 +1,3 @@
+generic_text = "run: "
+history = true
+history_when_empty = true

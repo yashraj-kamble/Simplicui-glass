@@ -1,0 +1,147 @@
+# macOS-style Glass App Launcher Configuration for Walker + Elephant
+# Switch between themes:
+#   "macos-glass"     - Search-style frosted liquid glass launcher
+#   "macos-launchpad" - Launchpad-style frosted glass app icon grid
+
+force_keyboard_focus = false
+close_when_open = true
+click_to_close = true
+as_window = false
+single_click_activation = true
+selection_wrap = true
+global_argument_delimiter = "#"
+exact_search_prefix = "'"
+theme = "macos-glass"
+disable_mouse = false
+debug = false
+page_jump_items = 10
+hide_quick_activation = true
+hide_action_hints = false
+hide_action_hints_dmenu = true
+hide_return_action = false
+keybind_symbols = true
+resume_last_query = false
+actions_as_menu = false
+autoplay_videos = false
+
+# Request compositor blur strictly behind .box-wrapper via ext-background-effect-v1
+# (Supported by Hyprland 0.57+ and GTK 4.24+, respecting .box-wrapper border-radius)
+ext_background_effect_blur = true
+blur_corner_radius = 18
+
+[shell]
+exclusive_zone = -1
+layer = "overlay"
+anchor_top = true
+anchor_bottom = true
+anchor_left = true
+anchor_right = true
+
+[columns]
+"symbols" = 3
+"runner" = 3
+"desktopapplications" = 5
+
+[placeholders]
+"default" = { input = "Search", list = "No Results" }
+"desktopapplications" = { input = "Search Apps...", list = "No Applications Found" }
+"files" = { input = "Search Files...", list = "No Files Found" }
+"clipboard" = { input = "Clipboard History...", list = "Clipboard Empty" }
+"calc" = { input = "Calculate...", list = "Enter an Expression" }
+"websearch" = { input = "Search the Web...", list = "Type to Search" }
+"runner" = { input = "Run Command...", list = "No Commands Found" }
+"windows" = { input = "Switch Window...", list = "No Open Windows" }
+
+[keybinds]
+close = ["Escape"]
+next = ["Down", "Right"]
+previous = ["Up", "Left"]
+left = ["Left"]
+right = ["Right"]
+down = ["Down"]
+up = ["Up"]
+toggle_exact = ["ctrl e"]
+resume_last_query = ["ctrl r"]
+quick_activate = ["F1", "F2", "F3", "F4"]
+page_down = ["Page_Down"]
+page_up = ["Page_Up"]
+show_actions = ["alt j"]
+
+[providers]
+default = [
+  "desktopapplications",
+  "files",
+  "calc",
+  "websearch",
+]
+empty = ["files"]
+ignore_preview = ["clipboard", "files", "desktopapplications", "runner", "calc", "websearch", "symbols", "todo", "bookmarks", "windows", "providerlist"]
+max_results = 100
+
+[providers.max_results_provider]
+"files" = 3
+"clipboard" = 8
+
+[providers.sets.launchpad]
+default = ["desktopapplications"]
+empty = ["desktopapplications"]
+
+[providers.clipboard]
+time_format = "relative"
+
+[[providers.prefixes]]
+prefix = ";"
+provider = "providerlist"
+
+[[providers.prefixes]]
+prefix = ">"
+provider = "runner"
+
+[[providers.prefixes]]
+prefix = "/"
+provider = "files"
+
+[[providers.prefixes]]
+prefix = ","
+provider = "symbols"
+
+[[providers.prefixes]]
+prefix = "!"
+provider = "todo"
+
+[[providers.prefixes]]
+prefix = "%"
+provider = "bookmarks"
+
+[[providers.prefixes]]
+prefix = "="
+provider = "calc"
+
+[[providers.prefixes]]
+prefix = "@"
+provider = "websearch"
+
+[[providers.prefixes]]
+prefix = ":"
+provider = "clipboard"
+
+[[providers.prefixes]]
+prefix = "$"
+provider = "windows"
+
+[providers.actions]
+clipboard = [
+  { action = "copy", label = "paste", default = true, bind = "Return" },
+  { action = "edit", label = "edit", bind = "ctrl o" },
+  { action = "localsend", label = "localsend", bind = "ctrl l" },
+  { action = "remove_all", label = "clear all", bind = "ctrl shift d", after = "AsyncClearReload" },
+  { action = "pin", unset = true },
+  { action = "unpin", unset = true },
+  { action = "remove", unset = true },
+  { action = "pause", unset = true },
+  { action = "unpause", unset = true },
+  { action = "show_images_only", unset = true },
+  { action = "show_pinned_only", unset = true },
+  { action = "show_text_only", unset = true },
+  { action = "show_combined", unset = true },
+]

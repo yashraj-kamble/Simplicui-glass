@@ -1,0 +1,18 @@
+search_dirs = ["/home/dell"]
+ignored_dirs = [
+  "/home/dell/\\.cache",
+  "/home/dell/\\.gemini",
+  "/home/dell/\\.local/share/gvfs-metadata",
+  "/home/dell/\\.local/share/qalculate/",
+  "/home/dell/\\.config/Antigravity/",
+  "/home/dell/\\.config/antigravity/",
+  "/home/dell/\\.config/zen/",
+  "/home/dell/\\.config/dconf/",
+]
+fd_flags = ["--hidden", "--ignore-vcs", "--exclude", ".git", "--type", "file", "--type", "directory"]
+watch = true
+watch_dirs = [
+  "/home/dell/Downloads",
+  "/home/dell/Documents",
+  "/home/dell/Pictures",
+]

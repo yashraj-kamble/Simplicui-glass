@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="liquid-glass" _name="Liquid Glass Dark" version="1.0">
+  <author>Antigravity</author>
+  <_description>macOS Dark Obsidian Liquid Glass matching Walker</_description>
+
+  <!-- Palette matched to Walker Dark Liquid Glass (omitting text bg lets GTK glass CSS show through) -->
+  <color name="glass_line"        value="#181b24"/>
+  <color name="glass_gutter_hi"   value="#202432"/>
+  <color name="glass_selection"   value="#2b303f"/>
+  <color name="glass_match"       value="#1c4c86"/>
+  <color name="glass_mismatch"    value="#7d2525"/>
+  <color name="text_primary"      value="#f4f6fc"/>
+  <color name="text_muted"        value="#6c758a"/>
+  <color name="text_gutter"       value="#78829a"/>
+  <color name="cyan"              value="#64d2ff"/>
+  <color name="blue"              value="#5ea6ff"/>
+  <color name="pink"              value="#ff6482"/>
+  <color name="green"             value="#30d158"/>
+  <color name="amber"             value="#ffd60a"/>
+  <color name="orange"            value="#ff9f0a"/>
+  <color name="purple"            value="#bf5af2"/>
+  <color name="red"               value="#ff453a"/>
+
+  <!-- Global Editor & Gutter (text & line-numbers inherit transparent/dark CSS glass) -->
+  <style name="text"                  foreground="text_primary"/>
+  <style name="cursor"                foreground="text_primary"/>
+  <style name="current-line"          background="glass_line"/>
+  <style name="current-line-number"   foreground="text_primary" background="glass_gutter_hi" bold="true"/>
+  <style name="line-numbers"          foreground="text_gutter"/>
+  <style name="selection"             foreground="#ffffff"      background="glass_selection"/>
+  <style name="right-margin"          foreground="text_muted"   background="glass_line"/>
+  <style name="draw-spaces"           foreground="text_muted"/>
+
+  <!-- Bracket & Search Matching -->
+  <style name="bracket-match"         foreground="#ffffff"      background="glass_match"    bold="true"/>
+  <style name="bracket-mismatch"      foreground="#ffffff"      background="glass_mismatch" bold="true"/>
+  <style name="search-match"          foreground="#ffffff"      background="glass_match"/>
+
+  <!-- Syntax Colors -->
+  <style name="def:comment"           foreground="text_muted"   italic="true"/>
+  <style name="def:shebang"           foreground="text_muted"   bold="true"/>
+  <style name="def:doc-comment-element" foreground="text_muted"/>
+  <style name="def:note"              foreground="amber"        bold="true"/>
+
+  <style name="def:string"            foreground="orange"/>
+  <style name="def:character"         foreground="orange"/>
+  <style name="def:special-char"      foreground="amber"/>
+
+  <style name="def:number"            foreground="purple"/>
+  <style name="def:decimal"           foreground="purple"/>
+  <style name="def:floating-point"    foreground="purple"/>
+  <style name="def:complex"           foreground="purple"/>
+  <style name="def:base-n-integer"    foreground="purple"/>
+  <style name="def:boolean"           foreground="purple"       bold="true"/>
+  <style name="def:constant"          foreground="purple"/>
+  <style name="def:special-constant"  foreground="purple"/>
+
+  <style name="def:keyword"           foreground="pink"         bold="true"/>
+  <style name="def:statement"         foreground="pink"/>
+  <style name="def:operator"          foreground="cyan"/>
+  <style name="def:preprocessor"      foreground="pink"/>
+  <style name="def:builtin"           foreground="blue"/>
+  <style name="def:function"          foreground="cyan"/>
+  <style name="def:identifier"        foreground="text_primary"/>
+  <style name="def:type"              foreground="green"/>
+  <style name="def:error"             foreground="#ffffff"      background="red"/>
+  <style name="def:warning"           foreground="amber"        underline="single"/>
+</style-scheme>

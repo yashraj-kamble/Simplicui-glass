@@ -1,0 +1,18 @@
+#!/bin/sh
+# Copy selected Elephant clipboard entry via wl-copy and paste at the focused window cursor.
+wl-copy "$@"
+
+(
+    sleep 0.18
+    sig="$(systemctl --user show-environment 2>/dev/null | sed -n 's/^HYPRLAND_INSTANCE_SIGNATURE=//p')"
+    [ -n "$sig" ] && export HYPRLAND_INSTANCE_SIGNATURE="$sig"
+    cls="$(hyprctl activewindow -j 2>/dev/null | sed -n 's/.*"class":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+    case "$cls" in
+        *ghostty*|*Alacritty*|*alacritty*|*kitty*|*foot*|*wezterm*|*konsole*)
+            hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL SHIFT", key = "V" })' >/dev/null 2>&1
+            ;;
+        *)
+            hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL", key = "V" })' >/dev/null 2>&1
+            ;;
+    esac
+) </dev/null >/dev/null 2>&1 &

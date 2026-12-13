@@ -1,0 +1,9 @@
+command = "zen-browser --private-window"
+always_show_default = true
+text_prefix = "Search: "
+
+[[entries]]
+default = true
+name = "Brave Search"
+url = "https://search.brave.com/search?q=%TERM%"
+icon = "zen-browser"

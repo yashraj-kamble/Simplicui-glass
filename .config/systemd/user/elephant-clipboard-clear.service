@@ -1,0 +1,11 @@
+[Unit]
+Description=Clear Elephant clipboard history on boot
+Before=elephant.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'rm -rf /home/dell/.cache/elephant/clipboard*'
+
+[Install]
+WantedBy=graphical-session.target
