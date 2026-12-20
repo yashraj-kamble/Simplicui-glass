@@ -1,0 +1,8 @@
+[Nemo Action]
+Active=true
+Name=Add to Application Launcher
+Comment=Create an application menu entry that opens this file
+Exec=<add-to-app-launcher.py %F>
+Icon-Name=application-x-executable
+Selection=s
+Extensions=any;

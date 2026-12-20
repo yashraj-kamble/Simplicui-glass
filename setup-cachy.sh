@@ -123,23 +123,23 @@ done
 
 echo "Copying config files..."
 mkdir -p ~/.config/
-cp -r -f ~/simplicui/.config/* ~/.config/
+cp -r -f ~/simplicui-glass/.config/* ~/.config/
 mkdir -p ~/.themes/
-cp -r -f ~/simplicui/.themes/* ~/.themes/
-cp -r -f ~/simplicui/.bashrc ~/.bashrc
-cp -r -f ~/simplicui/.gtkrc-2.0 ~/.gtkrc-2.0
+cp -r -f ~/simplicui-glass/.themes/* ~/.themes/
+cp -r -f ~/simplicui-glass/.bashrc ~/.bashrc
+cp -r -f ~/simplicui-glass/.gtkrc-2.0 ~/.gtkrc-2.0
 mkdir -p ~/.local/share/
-cp -r -f ~/simplicui/.local/share/* ~/.local/share/
+cp -r -f ~/simplicui-glass/.local/share/* ~/.local/share/
 mkdir -p ~/.local/bin/
-cp -r -f ~/simplicui/.local/bin/* ~/.local/bin/
+cp -r -f ~/simplicui-glass/.local/bin/* ~/.local/bin/
 
 mkdir -p ~/Documents/
-cp -r -f ~/simplicui/Documents/* ~/Documents/
+cp -r -f ~/simplicui-glass/Documents/* ~/Documents/
 echo "Config file copy completed"
 
 echo "Copying root config files..."
-sudo cp -r -f ~/simplicui/etc/* /etc/
-sudo cp -r -f ~/simplicui/usr/share/* /usr/share/
+sudo cp -r -f ~/simplicui-glass/etc/* /etc/
+sudo cp -r -f ~/simplicui-glass/usr/share/* /usr/share/
 echo "Root config file copy completed"
 
 echo "Installing sddm..."
@@ -150,10 +150,11 @@ if ! command -v sddm &> /dev/null; then
 fi
 
 echo "Copying sddm theme files..."
-sudo cp -r -f ~/simplicui/usr/lib/* /usr/lib/
+sudo cp -r -f ~/simplicui-glass/usr/lib/* /usr/lib/
 echo "sddm theme files copy completed"
 
 echo "Setting up user permissions..."
+sudo plymouth-set-default-theme -R glass
 sudo usermod -aG input "$USER"
 sudo ln -sf /usr/lib/hyprpolkitagent/hyprpolkitagent /usr/local/bin/hyprpolkitagent
 systemctl --user daemon-reload
@@ -162,3 +163,7 @@ sudo ufw allow 53317
 chmod +x ~/.local/bin/clipboard-paste
 systemctl --user enable --now elephant.service elephant-clipboard-clear.service
 echo "Installation completed successfully!"
+
+
+sudo cp -r -f ~/simplicui-glass/boot/* /boot/
+sudo limine-enroll-config

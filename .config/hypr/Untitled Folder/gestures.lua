@@ -44,13 +44,13 @@ end
 hl.gesture({
     fingers = 3,
     direction = "up",
-    action = guarded_vertical_swipe("launchpad", "walker -t macos-launchpad -s launchpad"),
+    action = guarded_vertical_swipe("launchpad", "walker -t glass-launchpad -s launchpad"),
 })
 
 hl.gesture({
     fingers = 3,
     direction = "down",
-    action = guarded_vertical_swipe("spotlight", "walker -t macos-glass"),
+    action = guarded_vertical_swipe("spotlight", "walker -t glass"),
 })
 
 hl.gesture({ fingers = 2, direction = "pinch", action = "fullscreen" })

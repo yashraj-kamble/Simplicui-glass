@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Separate macOS Dark Glass Wi-Fi control menu using nmcli and Walker."""
+"""Separate Glass Dark Glass Wi-Fi control menu using nmcli and Walker."""
 
 from __future__ import annotations
 
@@ -40,12 +40,12 @@ def split_nmcli_terse(line: str) -> list[str]:
 
 
 def wifi_enabled() -> bool:
-    res = run(["nmcli", "radio", "wifi"], timeout=5)
+    res = run(["nmcli", "radio", "wifi"], timeout=2)
     return res.stdout.strip().lower() == "enabled"
 
 
 def saved_wifi_ssids() -> set[str]:
-    res = run(["nmcli", "-t", "-f", "NAME,TYPE", "con", "show"], timeout=5)
+    res = run(["nmcli", "-t", "-f", "NAME,TYPE", "con", "show"], timeout=3)
     saved: set[str] = set()
     for line in res.stdout.splitlines():
         parts = split_nmcli_terse(line)
@@ -68,7 +68,7 @@ def scan_networks(rescan: str = "no") -> list[WifiNetwork]:
             "--rescan",
             rescan,
         ],
-        timeout=15,
+        timeout=8,
     )
     by_ssid: dict[str, WifiNetwork] = {}
     for line in res.stdout.splitlines():
@@ -162,22 +162,24 @@ def connect_network(net: WifiNetwork) -> None:
 
 
 def main() -> int:
-    rescan_mode = "no"
+    enabled = wifi_enabled()
+    networks: list[WifiNetwork] | None = None
     while True:
-        if not wifi_enabled():
+        if not enabled:
             choice = dmenu_select(
                 ["Turn Wi-Fi On"],
                 "Wi-Fi is Off",
             )
             if choice == 0:
                 run(["nmcli", "radio", "wifi", "on"], timeout=10)
-                time.sleep(1.5)
-                rescan_mode = "yes"
+                time.sleep(0.5)
+                enabled = wifi_enabled()
+                networks = None
                 continue
             return 0
 
-        networks = scan_networks(rescan=rescan_mode)
-        rescan_mode = "no"
+        if networks is None:
+            networks = scan_networks(rescan="no")
 
         actions: list[str] = [
             "Turn Wi-Fi Off",
@@ -192,9 +194,10 @@ def main() -> int:
             return 0
         if idx == 0:
             run(["nmcli", "radio", "wifi", "off"], timeout=10)
+            enabled = False
             return 0
         if idx == 1:
-            rescan_mode = "yes"
+            networks = scan_networks(rescan="yes")
             continue
 
         selected = networks[idx - len(actions)]

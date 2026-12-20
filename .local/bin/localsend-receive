@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -u
+
+state="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/localsend-clipboard-watch.pid"
+app=/usr/lib/localsend/localsend_app
+watch_pid=$(cat "$state" 2>/dev/null || true)
+
+app_pids() {
+    local pid
+    while read -r pid; do
+        [[ "$(readlink -f "/proc/$pid/exe" 2>/dev/null)" == "$app" ]] && printf '%s\n' "$pid"
+    done < <(pgrep -f '[l]ocalsend' 2>/dev/null || true)
+}
+
+watching() { [[ "$watch_pid" =~ ^[0-9]+$ ]] && kill -0 "$watch_pid" 2>/dev/null; }
+
+case "${1:-status}" in
+    status)
+        if watching; then
+            printf '{"text":"⇄","class":"receiving","tooltip":"LocalSend receive is on (Mobile)"}\n'
+        else
+            printf '{"text":"⇄","class":"stopped","tooltip":"Click to start LocalSend receive"}\n'
+        fi
+        ;;
+    toggle)
+        if watching; then
+            kill "$watch_pid" 2>/dev/null || true
+            rm -f "$state"
+            while read -r pid; do kill "$pid" 2>/dev/null || true; done < <(app_pids)
+        else
+            if [[ -z "$(app_pids)" ]]; then
+                /usr/bin/localsend >/dev/null 2>&1 &
+            fi
+            python3 "$HOME/.local/bin/localsend-clipboard-watch.py" </dev/null >/dev/null 2>&1 &
+            printf '%s\n' "$!" > "$state"
+        fi
+        ;;
+    *)
+        printf 'Usage: %s {status|toggle}\n' "$0" >&2
+        exit 2
+        ;;
+esac

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <style-scheme id="liquid-glass" _name="Liquid Glass Dark" version="1.0">
   <author>Antigravity</author>
-  <_description>macOS Dark Obsidian Liquid Glass matching Walker</_description>
+  <_description>Glass Dark Obsidian Liquid Glass matching Walker</_description>
 
   <!-- Palette matched to Walker Dark Liquid Glass (omitting text bg lets GTK glass CSS show through) -->
   <color name="glass_line"        value="#181b24"/>

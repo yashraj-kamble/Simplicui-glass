@@ -1,0 +1,228 @@
+/* Glass Dark Liquid Glass Overlay (GTK4 & libadwaita) */
+
+@define-color accent_color #0a84ff;
+@define-color accent_bg_color #0a84ff;
+@define-color accent_fg_color #ffffff;
+@define-color theme_selected_bg_color rgba(155, 165, 185, 0.28);
+@define-color theme_selected_fg_color #ffffff;
+@define-color window_bg_color rgba(12, 13, 18, 0.78);
+@define-color window_fg_color rgba(244, 246, 252, 0.95);
+@define-color view_bg_color transparent;
+@define-color view_fg_color rgba(244, 246, 252, 0.95);
+@define-color headerbar_bg_color rgba(8, 9, 14, 0.42);
+@define-color headerbar_fg_color rgba(244, 246, 252, 0.95);
+@define-color headerbar_backdrop_color rgba(8, 9, 14, 0.50);
+@define-color popover_bg_color rgba(14, 15, 22, 0.92);
+@define-color popover_fg_color rgba(244, 246, 252, 0.95);
+@define-color card_bg_color rgba(255, 255, 255, 0.05);
+@define-color card_fg_color rgba(244, 246, 252, 0.95);
+@define-color dialog_bg_color rgba(12, 13, 18, 0.84);
+@define-color dialog_fg_color rgba(244, 246, 252, 0.95);
+@define-color sidebar_bg_color rgba(6, 7, 11, 0.42);
+@define-color sidebar_fg_color rgba(238, 242, 255, 0.95);
+@define-color sidebar_backdrop_color rgba(6, 7, 11, 0.48);
+@define-color sidebar_border_color rgba(255, 255, 255, 0.09);
+@define-color secondary_sidebar_bg_color rgba(6, 7, 11, 0.34);
+@define-color secondary_sidebar_fg_color rgba(238, 242, 255, 0.95);
+
+:root {
+  --accent-color: #0a84ff;
+  --accent-bg-color: #0a84ff;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: rgba(12, 13, 18, 0.78);
+  --window-fg-color: rgba(244, 246, 252, 0.95);
+  --view-bg-color: transparent;
+  --view-fg-color: rgba(244, 246, 252, 0.95);
+  --headerbar-bg-color: rgba(8, 9, 14, 0.42);
+  --headerbar-fg-color: rgba(244, 246, 252, 0.95);
+  --headerbar-backdrop-color: rgba(8, 9, 14, 0.50);
+  --popover-bg-color: rgba(14, 15, 22, 0.92);
+  --popover-fg-color: rgba(244, 246, 252, 0.95);
+  --card-bg-color: rgba(255, 255, 255, 0.05);
+  --card-fg-color: rgba(244, 246, 252, 0.95);
+  --dialog-bg-color: rgba(12, 13, 18, 0.84);
+  --dialog-fg-color: rgba(244, 246, 252, 0.95);
+  --sidebar-bg-color: rgba(6, 7, 11, 0.42);
+  --sidebar-fg-color: rgba(238, 242, 255, 0.95);
+  --sidebar-backdrop-color: rgba(6, 7, 11, 0.48);
+  --sidebar-border-color: rgba(255, 255, 255, 0.09);
+}
+
+window.background,
+window.background.csd,
+.background,
+.nautilus-window.background.csd {
+  background-color: rgba(12, 13, 18, 0.78);
+  background-image: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(16, 18, 26, 0.12) 42%,
+    rgba(6, 7, 11, 0.28) 100%
+  );
+  color: rgba(244, 246, 252, 0.95);
+}
+
+window.background:backdrop,
+window.background.csd:backdrop,
+.background:backdrop,
+.nautilus-window.background.csd:backdrop {
+  background-color: rgba(10, 11, 16, 0.86);
+  background-image: none;
+}
+
+headerbar,
+.titlebar,
+menubar,
+window.background.csd > contents > leaflet.unfolded > box > headerbar {
+  background-color: rgba(8, 9, 14, 0.42);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(6, 7, 11, 0.16) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: rgba(244, 246, 252, 0.95);
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+  background-color: rgba(8, 9, 14, 0.50);
+  background-image: none;
+}
+
+.navigation-sidebar,
+placessidebar,
+stacksidebar,
+.sidebar {
+  background-color: rgba(6, 7, 11, 0.42);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(6, 7, 11, 0.14) 100%
+  );
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(238, 242, 255, 0.94);
+}
+
+/* Transparent intermediate wrappers so blur shines cleanly */
+paned,
+notebook,
+notebook > stack,
+notebook > stack:not(:only-child),
+scrolledwindow,
+viewport,
+.view:not(:selected),
+iconview:not(:selected),
+textview,
+textview text,
+listview:not(:selected),
+list:not(:selected) {
+  background-color: transparent;
+  background-image: none;
+  color: rgba(245, 247, 255, 0.95);
+}
+
+.card,
+list.boxed-list,
+listview.boxed-list {
+  background-color: rgba(255, 255, 255, 0.065);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+row:selected,
+iconview:selected,
+.view:selected {
+  background-color: rgba(255, 255, 255, 0.16);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  color: #ffffff;
+}
+
+popover > contents,
+popover.background > contents,
+tooltip.background {
+  background-color: rgba(14, 15, 22, 0.92);
+  background-image: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(6, 7, 11, 0.22) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: rgba(244, 246, 252, 0.95);
+}
+
+button {
+  background-color: rgba(255, 255, 255, 0.06);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(6, 7, 11, 0.10) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: rgba(244, 246, 252, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+button:checked,
+button.suggested-action {
+  background-color: rgba(10, 132, 255, 0.36);
+  border-color: rgba(10, 132, 255, 0.62);
+  color: #ffffff;
+}
+
+entry {
+  background-color: rgba(6, 7, 11, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  color: rgba(244, 246, 252, 0.95);
+}
+
+entry:focus-within {
+  border-color: rgba(10, 132, 255, 0.72);
+}
+
+textview border,
+textview.view border {
+  background-color: rgba(6, 7, 11, 0.42);
+  color: rgba(204, 212, 228, 0.65);
+}
+
+notebook > header {
+  background-color: rgba(6, 7, 11, 0.36);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+switch {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+switch:checked {
+  background-color: #0a84ff;
+  border-color: rgba(120, 185, 255, 0.65);
+}

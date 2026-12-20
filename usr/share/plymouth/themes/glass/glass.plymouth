@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=Glass
+Description=Glass boot splash with a blue loading ring
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/glass
+ScriptFile=/usr/share/plymouth/themes/glass/glass.script
+ConsoleLogBackgroundColor=0x00000000

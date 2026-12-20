@@ -1,7 +1,7 @@
-# macOS-style Glass App Launcher Configuration for Walker + Elephant
+# Glass-style Glass App Launcher Configuration for Walker + Elephant
 # Switch between themes:
-#   "macos-glass"     - Search-style frosted liquid glass launcher
-#   "macos-launchpad" - Launchpad-style frosted glass app icon grid
+#   "glass"     - Search-style frosted liquid glass launcher
+#   "glass-launchpad" - Launchpad-style frosted glass app icon grid
 
 force_keyboard_focus = false
 close_when_open = true
@@ -11,7 +11,7 @@ single_click_activation = true
 selection_wrap = true
 global_argument_delimiter = "#"
 exact_search_prefix = "'"
-theme = "macos-glass"
+theme = "glass"
 disable_mouse = false
 debug = false
 page_jump_items = 10
@@ -133,7 +133,7 @@ provider = "windows"
 clipboard = [
   { action = "copy", label = "paste", default = true, bind = "Return" },
   { action = "edit", label = "edit", bind = "ctrl o" },
-  { action = "localsend", label = "localsend", bind = "ctrl l" },
+  { action = "localsend", label = "send to Mobile", bind = "ctrl l" },
   { action = "remove_all", label = "clear all", bind = "ctrl shift d", after = "AsyncClearReload" },
   { action = "pin", unset = true },
   { action = "unpin", unset = true },

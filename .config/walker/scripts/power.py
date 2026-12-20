@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""macOS Dark Glass Logout & Power menu using Walker."""
+"""Glass Dark Glass Logout & Power menu using Walker."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def main() -> int:
         ("Shut Down", lambda: subprocess.Popen(["systemctl", "poweroff"])),
     ]
     labels = [label for label, _ in actions]
-    idx = dmenu_select(labels, "Power", theme="macos-power", nosearch=True)
+    idx = dmenu_select(labels, "Power", theme="glass-power", nosearch=True)
     if idx is None:
         return 0
     actions[idx][1]()

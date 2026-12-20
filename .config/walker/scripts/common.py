@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared Walker dmenu and subprocess helpers for macOS glass control scripts."""
+"""Shared Walker dmenu and subprocess helpers for Glass glass control scripts."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import subprocess
 from typing import Sequence
 
 
-DEFAULT_THEME = "macos-control"
+DEFAULT_THEME = "glass-control"
 
 
 def run(cmd: Sequence[str], timeout: int = 20) -> subprocess.CompletedProcess[str]:

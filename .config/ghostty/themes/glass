@@ -1,0 +1,35 @@
+# Glass Glass theme for Ghostty
+# Matched to Walker's "glass" theme (/home/dell/.config/walker/themes/glass)
+
+background = #0c0d12
+foreground = #f4f6fc
+
+cursor-color = #0a84ff
+cursor-text = #f4f6fc
+
+selection-background = #0b3f76
+selection-foreground = #f4f6fc
+
+bold-color = #ffffff
+split-divider-color = #262833
+unfocused-split-fill = #06070b
+
+# Normal colors (0-7) - Glass dark accents & Walker neutrals
+palette = 0=#181a24
+palette = 1=#ff453a
+palette = 2=#30d158
+palette = 3=#ffd60a
+palette = 4=#0a84ff
+palette = 5=#bf5af2
+palette = 6=#64d2ff
+palette = 7=#ccd4e4
+
+# Bright colors (8-15)
+palette = 8=#687085
+palette = 9=#ff6961
+palette = 10=#63e682
+palette = 11=#ffe24a
+palette = 12=#409cff
+palette = 13=#da8fff
+palette = 14=#8ce0ff
+palette = 15=#f4f6fc

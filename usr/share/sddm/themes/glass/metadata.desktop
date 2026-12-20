@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Glass
+Description=Dark glass SDDM theme with a soft blue accent
+Author=Glass theme, based on SDDM Mountain Theme
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/c0rydoras/sddm-mountain-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=glass
+Theme-API=2.11

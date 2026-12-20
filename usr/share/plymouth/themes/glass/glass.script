@@ -1,0 +1,91 @@
+Window.SetBackgroundTopColor(0.043, 0.063, 0.09);
+Window.SetBackgroundBottomColor(0.031, 0.047, 0.07);
+
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+background_image = Image("background.png");
+background_scale = screen_width / background_image.GetWidth();
+if (screen_height / background_image.GetHeight() > background_scale)
+  background_scale = screen_height / background_image.GetHeight();
+background_image = background_image.Scale(background_image.GetWidth() * background_scale, background_image.GetHeight() * background_scale);
+background_sprite = Sprite(background_image);
+background_sprite.SetPosition((screen_width - background_image.GetWidth()) / 2, (screen_height - background_image.GetHeight()) / 2, -1000);
+
+panel_source = Image("panel.png");
+panel_width = screen_width * 0.5;
+if (panel_width > 840)
+  panel_width = 840;
+panel_image = panel_source.Scale(panel_width, panel_source.GetHeight() * panel_width / panel_source.GetWidth());
+panel_x = (screen_width - panel_image.GetWidth()) / 2;
+panel_y = (screen_height - panel_image.GetHeight()) / 2;
+panel_sprite = Sprite(panel_image);
+panel_sprite.SetPosition(panel_x, panel_y, 0);
+
+mode = Plymouth.GetMode();
+if (mode == "shutdown")
+  {
+    brand_text = "Shutting down your system";
+    status_text = "Please wait";
+  }
+else if (mode == "suspend")
+  {
+    brand_text = "Suspending your system";
+    status_text = "Please wait";
+  }
+else if (mode == "resume")
+  {
+    brand_text = "Resuming your system";
+    status_text = "Please wait";
+  }
+else
+  {
+    brand_text = "Starting your system";
+    status_text = "Please wait";
+  }
+
+brand_image = Image.Text(brand_text, 0.91, 0.94, 1.0);
+brand_sprite = Sprite(brand_image);
+brand_sprite.SetPosition((screen_width - brand_image.GetWidth()) / 2, panel_y + panel_image.GetHeight() * 0.27, 10);
+
+status_image = Image.Text(status_text, 0.70, 0.77, 0.88);
+status_sprite = Sprite(status_image);
+status_sprite.SetPosition((screen_width - status_image.GetWidth()) / 2, panel_y + panel_image.GetHeight() * 0.76, 10);
+
+spinner_frames = [];
+for (i = 0; i < 12; i++)
+  spinner_frames[i] = Image("ring-" + i + ".png");
+spinner_sprite = Sprite(spinner_frames[0]);
+spinner_sprite.SetPosition((screen_width - spinner_frames[0].GetWidth()) / 2, panel_y + panel_image.GetHeight() * 0.43, 10);
+frame = 0;
+refresh_ticks = 0;
+
+fun refresh_callback ()
+  {
+    refresh_ticks += 1;
+    if (refresh_ticks >= 4)
+      {
+        frame = (frame + 1) % 12;
+        spinner_sprite.SetImage(spinner_frames[frame]);
+        refresh_ticks = 0;
+      }
+  }
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun display_message_callback (text)
+  {
+    status_image = Image.Text(text, 0.70, 0.77, 0.88);
+    status_sprite.SetImage(status_image);
+    status_sprite.SetPosition((screen_width - status_image.GetWidth()) / 2, panel_y + panel_image.GetHeight() * 0.76, 10);
+  }
+
+fun hide_message_callback (text)
+  {
+    status_image = Image.Text(status_text, 0.70, 0.77, 0.88);
+    status_sprite.SetImage(status_image);
+    status_sprite.SetPosition((screen_width - status_image.GetWidth()) / 2, panel_y + panel_image.GetHeight() * 0.76, 10);
+  }
+
+Plymouth.SetDisplayMessageFunction(display_message_callback);
+Plymouth.SetHideMessageFunction(hide_message_callback);

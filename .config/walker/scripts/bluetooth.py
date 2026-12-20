@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Separate macOS Dark Glass Bluetooth control menu using bluetoothctl and Walker."""
+"""Separate Glass Dark Glass Bluetooth control menu using bluetoothctl and Walker."""
 
 from __future__ import annotations
 

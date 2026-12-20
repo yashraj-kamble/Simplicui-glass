@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+case "${1-}" in
+    clipboard_*.txt|*/clipboard_*.txt)
+        if [[ $# -eq 1 && -f "$1" ]]; then
+            output_file=$(mktemp) || exit 1
+            if /usr/bin/localsend-cli send --to Mobile --text - < "$1" >"$output_file" 2>&1; then
+                rm -f "$output_file"
+                exit 0
+            fi
+
+            reason=$(tail -n 3 "$output_file" | tr '\n' ' ' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//;s/[[:space:]][[:space:]]*/ /g')
+            reason=${reason:-Unknown error}
+            reason=${reason:0:300}
+            notify-send -t 5000 "LocalSend failed" "$reason" 2>/dev/null || true
+            rm -f "$output_file"
+            exit 1
+        fi
+        ;;
+esac
+
+exec /usr/bin/localsend "$@"

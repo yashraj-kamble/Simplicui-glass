@@ -4,7 +4,7 @@
 
 local terminal    = "ghostty"
 local fileManager = "nemo"
-local menu        = "walker -t macos-glass"
+local menu        = "walker -t glass"
 local browser     = "/opt/zen-browser-bin/zen-bin --private-window"
 local ai          = "duckai-sidebar --toggle"
 
@@ -16,7 +16,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind("Control_R",           hl.dsp.exec_cmd(menu))
-hl.bind("grave",               hl.dsp.exec_cmd("walker -n -m clipboard -t macos-clipboard"))
+hl.bind("grave",               hl.dsp.exec_cmd("walker -n -m clipboard -t glass-clipboard"))
 
 hl.bind(mainMod .. " + Q",     hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + W",     hl.dsp.exec_cmd(fileManager))
