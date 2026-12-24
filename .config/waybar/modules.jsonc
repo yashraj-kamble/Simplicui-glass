@@ -43,8 +43,8 @@
 
     "battery": {
         "format": "{capacity}%",
-        "format-charging": "{capacity}%",
-        "format-plugged": "{capacity}%",
+        "format-charging": "{capacity}%'",
+        "format-plugged": "{capacity}%'",
         "format-full": "{capacity}%",
         "tooltip": false
     },

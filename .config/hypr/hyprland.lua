@@ -34,7 +34,7 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd("hyprpaper --config ~/.config/waypaper/config.ini &")
     hl.exec_cmd("waypaper --random &")
-
+    hl.exec_cmd("vocalinux --wayland &")
     -- hl.exec_cmd('nwg-dock-hyprland -i 34 -w 3 -mt 3 -mb 0 -x -c "rofi -show drun -theme ~/.config/rofi/theme/dock.rasi" &') -- was commented out
     -- hl.exec_cmd("hyprpm reload -n &") -- was commented out
 end)
